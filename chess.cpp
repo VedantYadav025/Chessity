@@ -1,3 +1,4 @@
+#include <array>
 #include <cstdint>
 
 using Bitboard = uint64_t;
@@ -40,7 +41,6 @@ enum class Square
 
     NONE
 };
-
 struct Board
 {
     Bitboard white_pawn_;
@@ -75,18 +75,12 @@ Board::Board()
 {
 }
 
-void fillBoardString(char *board_string[64], char piece_char, Bitboard bb)
-{
-}
+std::array<
 
+/*
+ * 
+ */
 void printBoard(const Board *board)
 {
-    char *board_string[64] = {'.'};  // '.' means empty square.
-    // for each bitboard, find out the set bits and do the corresponding
-    // edit in the board string.
-}
-
-// will add validation later.
-void makeMove(const Board *board, Square from, Square to)
-{
+    const char[64] = {'.'};
 }
