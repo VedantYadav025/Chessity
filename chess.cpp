@@ -28,6 +28,56 @@ using Bitboard = uint64_t;
 #define WHITE_KING_INIT   (1ULL << 4)
 #define BLACK_KING_INIT   (1ULL << 60)
 
+enum class Piece_type
+{
+    NONE,
+    PAWN,
+    KNIGHT,
+    BISHOP,
+    ROOK,
+    QUEEN,
+    KING,
+};
+
+enum class Color
+{
+    NONE,
+    BLACK,
+    WHITE,
+};
+
+struct Piece
+{
+    Piece_type piece_type;
+    Color color;
+    Bitboard bitboard;
+};
+
+char getCharOfPiece(const Piece *piece)
+{
+    char piece_rep;
+    switch(piece->piece_type)
+    {
+    case Piece_type::KING:
+	piece_rep = 'K';
+    case Piece_type::QUEEN:
+	piece_rep = 'Q';
+    case Piece_type::ROOK:
+	piece_rep = 'R';
+    case Piece_type::BISHOP:
+	piece_rep = 'B';
+    case Piece_type::KNIGHT:
+	piece_rep = 'N';
+    case Piece_type::PAWN:
+	piece_rep = 'P';
+    default:
+	piece_repo = '.';
+    }
+    piece_rep += (piece->color == WHITE ? 32 : 0);
+
+    return piece_rep;
+}
+
 enum class Square
 {
     A1, B1, C1, D1, E1, F1, G1, H1,
@@ -41,46 +91,43 @@ enum class Square
 
     NONE
 };
+
 struct Board
 {
-    Bitboard white_pawn_;
-    Bitboard black_pawn_;
-    Bitboard white_knight_;
-    Bitboard black_knight_;
-    Bitboard white_bishop_;
-    Bitboard black_bishop_;
-    Bitboard white_rook_;
-    Bitboard black_rook_;
-    Bitboard white_queen_;
-    Bitboard black_queen_;
-    Bitboard white_king_;
-    Bitboard black_king_;
+    Piece white_pawn_;
+    Piece black_pawn_;
+    Piece white_knight_;
+    Piece black_knight_;
+    Piece white_bishop_;
+    Piece black_bishop_;
+    Piece white_rook_;
+    Piece black_rook_;
+    Piece white_queen_;
+    Piece black_queen_;
+    Piece white_king_;
+    Piece black_king_;
 
     Board();
 };
 
 Board::Board()
-    : white_pawn_(WHITE_PAWN_INIT),
-      black_pawn_(BLACK_PAWN_INIT),
-      white_knight_(WHITE_KNIGHT_INIT),
-      black_knight_(BLACK_KNIGHT_INIT),
-      white_bishop_(WHITE_BISHOP_INIT),
-      black_bishop_(BLACK_BISHOP_INIT),
-      white_rook_(WHITE_ROOK_INIT),
-      black_rook_(BLACK_ROOK_INIT),
-      white_queen_(WHITE_QUEEN_INIT),
-      black_queen_(BLACK_QUEEN_INIT),
-      white_king_(WHITE_KING_INIT),
-      black_king_(BLACK_KING_INIT)
+{
+    this->white_king_ = { Piece_type::KING, Color::WHITE, WHITE_KING_INIT};
+    this->white_bishop_ = { Piece_type::BISHOP, Color::WHITE, WHITE_BISHOP_INIT};
+    this->white_knight_ = { Piece_type::KNIGHT, Color::WHITE, WHITE_KNIGHT_INIT};
+    this->white_rook_ = { Piece_type::ROOK, Color::WHITE, WHITE_ROOK_INIT };
+    this->white_queen_ = { Piece_type::QUEEN, Color::WHITE, WHITE_QUEEN_INIT };
+    this->white_pawn = { Piece_type::QUEEN, Color::WHITE, WHITE_QUEEN_INIT };
+
+    this->black_king_ = { Piece_type::KING, Color::BLACK, BLACK_KING_INIT};
+    this->black_bishop_ = { Piece_type::BISHOP, Color::BLACK, BLACK_BISHOP_INIT};
+    this->black_knight_ = { Piece_type::KNIGHT, Color::BLACK, BLACK_KNIGHT_INIT};
+    this->black_rook_ = { Piece_type::ROOK, Color::BLACK, BLACK_ROOK_INIT };
+    this->black_queen_ = { Piece_type::QUEEN, Color::BLACK, BLACK_QUEEN_INIT };
+    this->black_pawn = { Piece_type::QUEEN, Color::BLACK, BLACK_QUEEN_INIT };
+}
+
+void printBoardToConsole(const Board *board)
 {
 }
 
-std::array<
-
-/*
- * 
- */
-void printBoard(const Board *board)
-{
-    const char[64] = {'.'};
-}
